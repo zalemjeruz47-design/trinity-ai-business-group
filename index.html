@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d18">
+<title>TRINITY AI BUSINESS GROUP</title>
+<style>
+:root{--bg:#080d18;--panel:#101a2b;--blue:#168cff;--gold:#d7b45a;--cyan:#21d4d0;--text:#edf3ff;--muted:#91a2bd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{padding:22px 18px;background:linear-gradient(120deg,#101d34,#080d18);border-bottom:1px solid #263957}
+.brand{color:var(--gold);font-size:12px;letter-spacing:3px}
+h1{font-size:23px;margin:9px 0}
+header p{color:var(--muted);font-size:13px;margin:0}
+nav{display:flex;gap:8px;padding:12px;overflow-x:auto;background:#0c1422;position:sticky;top:0;z-index:2}
+nav button,.action{border:1px solid #294467;background:#13233a;color:white;border-radius:8px;padding:11px 14px;white-space:nowrap}
+nav button.active,.action.primary{background:#126bd0;border-color:#168cff}
+main{padding:17px;max-width:950px;margin:auto}
+.page{display:none}.page.active{display:block}
+h2{font-size:19px;margin:8px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid #263957;border-radius:12px;padding:16px;min-height:105px}
+.card small{color:var(--muted)}
+.card h3{font-size:15px;margin:9px 0;color:var(--cyan)}
+.card p{font-size:12px;color:var(--muted);line-height:1.5}
+.gold{color:var(--gold)}
+.panel{background:var(--panel);border:1px solid #263957;padding:16px;border-radius:12px;margin:12px 0}
+input,textarea,select{width:100%;padding:12px;margin:7px 0 12px;background:#080f1c;border:1px solid #304563;border-radius:8px;color:white}
+.action{cursor:pointer;margin:5px 4px 5px 0}
+footer{padding:22px;text-align:center;color:#7789a4;font-size:11px;border-top:1px solid #263957;margin-top:30px}
+.status{color:var(--gold);font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">TRINITY · INTELLIGENCE · INNOVATION</div>
+<h1>TRINITY AI BUSINESS GROUP</h1>
+<p>Plataforma institucional de gestión, tecnología e innovación</p>
+</header>
+<nav>
+<button class="active" data-page="inicio">Inicio</button>
+<button data-page="divisiones">Divisiones</button>
+<button data-page="proyectos">Proyectos</button>
+<button data-page="actividad">Actividad</button>
+<button data-page="configuracion">Configuración</button>
+</nav>
+<main>
+<section id="inicio" class="page active">
+<h2>Centro institucional</h2>
+<div class="grid">
+<div class="card"><small>PLATAFORMA</small><h3>TRINITY GROUP</h3><p>Centro principal de gestión institucional.</p></div>
+<div class="card"><small>ESTRUCTURA</small><h3>Divisiones</h3><p>Áreas y unidades de trabajo.</p></div>
+<div class="card"><small>DESARROLLO</small><h3>Proyectos</h3><p>Seguimiento de iniciativas.</p></div>
+<div class="card"><small>CONTROL</small><h3>Actividad</h3><p>Registro local de operaciones.</p></div>
+</div>
+<div class="panel">
+<h2 class="gold">Dirección institucional</h2>
+<p>Una plataforma matriz para organizar divisiones, proyectos, documentación y desarrollo tecnológico.</p>
+<button class="action primary" onclick="showPage('divisiones')">Explorar divisiones</button>
+</div>
+<p class="status">ESTADO: INTERFAZ DEMO · DESARROLLO LOCAL</p>
+</section>
+
+<section id="divisiones" class="page">
+<h2>Divisiones institucionales</h2>
+<div class="grid">
+<div class="card"><h3>TRINITY BANK SHIELD</h3><p>División de investigación y desarrollo de seguridad institucional.</p><span class="status">Proyecto en desarrollo</span></div>
+<div class="card"><h3>TRINITY LOGOS THEOLOGICA</h3><p>Iniciativa de investigación y desarrollo de contenidos.</p><span class="status">Área independiente</span></div>
+<div class="card"><h3>Nuevas divisiones</h3><p>Espacio reservado para futuras unidades institucionales.</p></div>
+</div>
+</section>
+
+<section id="proyectos" class="page">
+<h2>Gestión de proyectos</h2>
+<div class="panel">
+<label>Nombre del proyecto</label>
+<input id="projectName" placeholder="Escribe el nombre">
+<label>Descripción</label>
+<textarea id="projectDescription" rows="3" placeholder="Describe el objetivo"></textarea>
+<button class="action primary" onclick="addProject()">Registrar proyecto</button>
+</div>
+<div id="projectList"></div>
+</section>
+
+<section id="actividad" class="page">
+<h2>Registro de actividad</h2>
+<div class="panel"><p>Registro local de acciones realizadas desde esta interfaz.</p><div id="activityList">La actividad aparecerá aquí.</div></div>
+</section>
+
+<section id="configuracion" class="page">
+<h2>Configuración</h2>
+<div class="panel">
+<h3>Información de la plataforma</h3>
+<p>Versión 1.0 · Interfaz local</p>
+<p>Los datos se almacenan en este navegador. No existe todavía conexión con un servidor ni sincronización externa.</p>
+<button class="action" onclick="exportData()">Exportar proyectos JSON</button>
+<button class="action" onclick="clearProjects()">Limpiar proyectos registrados</button>
+</div>
+</section>
+</main>
+<footer>
+TRINITY AI BUSINESS GROUP · PLATAFORMA INSTITUCIONAL<br>
+DEMO LOCAL · NO REPRESENTA SISTEMAS DE PRODUCCIÓN
+</footer>
+<script>
+const pages=document.querySelectorAll('.page');
+const navButtons=document.querySelectorAll('nav button');
+function showPage(id){
+ pages.forEach(p=>p.classList.toggle('active',p.id===id));
+ navButtons.forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+}
+navButtons.forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+let projects=JSON.parse(localStorage.getItem('trinityProjects')||'[]');
+let activity=JSON.parse(localStorage.getItem('trinityActivity')||'[]');
+function log(message){
+ activity.unshift(new Date().toLocaleString()+' — '+message);
+ activity=activity.slice(0,30);
+ localStorage.setItem('trinityActivity',JSON.stringify(activity));
+ renderActivity();
+}
+function addProject(){
+ const name=document.getElementById('projectName').value.trim();
+ const description=document.getElementById('projectDescription').value.trim();
+ if(!name){alert('Escribe el nombre del proyecto.');return;}
+ projects.push({name,description,date:new Date().toISOString()});
+ localStorage.setItem('trinityProjects',JSON.stringify(projects));
+ document.getElementById('projectName').value='';
+ document.getElementById('projectDescription').value='';
+ log('Proyecto registrado: '+name);
+ renderProjects();
+}
+function renderProjects(){
+ document.getElementById('projectList').innerHTML=projects.map(p=>
+ '<div class="panel"><h3>'+escapeHTML(p.name)+'</h3><p>'+escapeHTML(p.description)+'</p><small>'+new Date(p.date).toLocaleString()+'</small></div>'
+ ).join('')||'<p>No hay proyectos registrados.</p>';
+}
+function renderActivity(){
+ document.getElementById('activityList').innerHTML=activity.map(x=>'<p>'+escapeHTML(x)+'</p>').join('')||'Sin actividad registrada.';
+}
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function exportData(){
+ const blob=new Blob([JSON.stringify({projects,activity},null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='trinity-respaldo.json';a.click();URL.revokeObjectURL(a.href);
+}
+function clearProjects(){
+ if(!confirm('¿Eliminar todos los proyectos guardados en este navegador?'))return;
+ projects=[];localStorage.removeItem('trinityProjects');renderProjects();log('Se limpiaron los proyectos.');
+}
+renderProjects();renderActivity();
+</script>
+</body>
+</html>
